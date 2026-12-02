@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-02T17:14:52Z",
+ "checked": "2026-12-02T17:27:53Z",
  "eur_to_bam": 1.95583,
  "sets": [
   {
@@ -1520,9 +1520,9 @@
     {
      "shop": "Svijet Kockica",
      "url": "https://svijetkockica.ba/proizvod/mashup-of-tie-fighter-x-wing/",
-     "price": 244.95,
+     "price": 195.96,
      "regular": 244.95,
-     "on_sale": false,
+     "on_sale": true,
      "seen": "2026-12-02"
     }
    ],
@@ -1564,9 +1564,9 @@
     {
      "shop": "Svijet Kockica",
      "url": "https://svijetkockica.ba/proizvod/tantive-ivtm/",
-     "price": 169.95,
+     "price": 135.96,
      "regular": 169.95,
-     "on_sale": false,
+     "on_sale": true,
      "seen": "2026-12-02"
     },
     {
@@ -1624,9 +1624,9 @@
     {
      "shop": "Svijet Kockica",
      "url": "https://svijetkockica.ba/proizvod/r2-d2/",
-     "price": 499.95,
+     "price": 399.96,
      "regular": 499.95,
-     "on_sale": false,
+     "on_sale": true,
      "seen": "2026-12-02"
     }
    ],
