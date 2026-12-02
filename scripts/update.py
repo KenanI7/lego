@@ -80,6 +80,17 @@ def sk_parse(p):
     div = 10 ** pr.get("currency_minor_unit", 2)
     price = int(pr["price"]) / div
     regular = int(pr["regular_price"] or pr["price"]) / div
+    # The shop's sales come from a discount plugin that the plain price fields
+    # don't show; the rendered price_html does (<del>old</del> <ins>new</ins>).
+    ph = p.get("price_html") or ""
+    amt = lambda frag: [num(x) for x in re.findall(r"([\d.,]+)\s*<span[^>]*currencySymbol", frag)]
+    dl = amt("".join(re.findall(r"<del.*?</del>", ph, re.S)))
+    ins = amt("".join(re.findall(r"<ins.*?</ins>", ph, re.S)))
+    if dl and ins:
+        regular, price = max(dl), min(ins)
+    elif amt(ph):
+        price = min(amt(ph))
+        regular = max(regular, price)
     pieces = None
     for a in p.get("attributes", []):
         if "kockica" in a["name"].lower() and a["terms"]:
@@ -101,7 +112,7 @@ def sk_parse(p):
             "url": p["permalink"],
             "price": round(price, 2),
             "regular": round(max(regular, price), 2),
-            "on_sale": bool(p.get("on_sale")) and price < regular,
+            "on_sale": price < regular,
         },
     }
 
