@@ -24,6 +24,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # always the newest commit, even if this run was queued behind another
 
       - uses: actions/setup-python@v5
         with:
@@ -38,12 +40,16 @@ jobs:
         run: |
           git config user.name "price-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # keep the fresh results, move onto whatever main is now, then put them back
+          # (data.json is generated, so ours always wins: no merge conflicts)
+          tmp=$(mktemp -d); cp -r data.json img "$tmp"/
+          git fetch --quiet origin main && git reset --quiet --hard origin/main
+          cp "$tmp"/data.json data.json; cp -R "$tmp"/img/. img/
           git add data.json img
           if git diff --cached --quiet; then
             echo "nothing changed"
           else
             git commit -m "Prices checked $(date -u +%Y-%m-%d)"
-            git pull --rebase --autostash
             git push
           fi
 
