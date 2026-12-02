@@ -80,6 +80,8 @@ h1 { margin: 0; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; }
 }
 .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 .chip.sale[aria-pressed="true"] { background: var(--red); border-color: var(--red); }
+.price-chips { padding-top: 4px; align-items: center; }
+.chips-label { flex: none; font-size: .8rem; font-weight: 700; color: var(--muted); }
 .chip .n { opacity: .6; margin-left: 3px; font-size: .78rem; }
 .bar { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; font-size: .82rem; color: var(--muted); }
 .sort { display: flex; align-items: center; gap: 4px; }

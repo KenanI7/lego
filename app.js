@@ -9,6 +9,9 @@
       checked: "Prices checked automatically every morning · last check {d}",
       search: "Search by name or set number…",
       all: "All",
+      price: "Price:",
+      anyPrice: "Any",
+      under: "Under {n}",
       onSale: "🔥 On sale",
       sortBy: "Sort:",
       sortTop: "On sale, then most expensive",
@@ -35,6 +38,9 @@
       checked: "Cijene se provjeravaju automatski svako jutro · zadnja provjera {d}",
       search: "Traži po nazivu ili broju seta…",
       all: "Sve",
+      price: "Cijena:",
+      anyPrice: "Sve",
+      under: "Do {n}",
       onSale: "🔥 Na akciji",
       sortBy: "Poredaj:",
       sortTop: "Akcije, pa najskuplje",
@@ -62,6 +68,7 @@
     lang: localStorage.getItem("lang") || (/^(bs|hr|sr)/i.test(navigator.language || "") ? "bs" : "en"),
     q: "",
     theme: "",
+    price: -1,
     saleOnly: false,
     sort: "top"
   };
@@ -112,6 +119,15 @@
   function maxDiscount(s) { return Math.max.apply(null, [0].concat((s.offers || []).map(discount))); }
   function refPrice(s) { var b = best(s); return b ? b.price : (s.eu_bam || 0); }
 
+  // price ranges in KM: [from, to)
+  var RANGES = [[0, 100], [100, 150], [150, 250], [250, 400], [400, Infinity]];
+  function rangeLabel(r) {
+    if (r[0] === 0) return t("under", { n: r[1] }) + " KM";
+    if (r[1] === Infinity) return r[0] + "+ KM";
+    return r[0] + "–" + r[1] + " KM";
+  }
+  function inRange(s, i) { var p = refPrice(s); return p >= RANGES[i][0] && p < RANGES[i][1]; }
+
   function prepare() {
     data.sets.forEach(function (s, i) {
       s._i = i;
@@ -123,6 +139,7 @@
   function matches(s) {
     if (state.theme && s.theme !== state.theme) return false;
     if (state.saleOnly && !onSale(s)) return false;
+    if (state.price >= 0 && !inRange(s, state.price)) return false;
     var q = norm(state.q);
     if (!q) return true;
     return q.split(" ").every(function (w) { return s._hay.indexOf(w) !== -1; });
@@ -188,6 +205,15 @@
       h += '<button type="button" class="chip" data-theme="' + esc(th) + '" aria-pressed="' + (state.theme === th) + '">' + esc(th) + '<span class="n">' + counts[th] + "</span></button>";
     });
     $("chips").innerHTML = h;
+
+    var ph = '<span class="chips-label">' + t("price") + "</span>";
+    ph += '<button type="button" class="chip" data-price="-1" aria-pressed="' + (state.price < 0) + '">' + t("anyPrice") + "</button>";
+    RANGES.forEach(function (r, i) {
+      var n = data.sets.filter(function (s) { return inRange(s, i); }).length;
+      ph += '<button type="button" class="chip" data-price="' + i + '" aria-pressed="' + (state.price === i) + '">' +
+        rangeLabel(r) + '<span class="n">' + n + "</span></button>";
+    });
+    $("priceChips").innerHTML = ph;
   }
 
   function renderBanner() {
@@ -240,6 +266,13 @@
       if (!th) state.saleOnly = false;
     }
     renderBanner(); renderChips(); renderList();
+  });
+  $("priceChips").addEventListener("click", function (e) {
+    var c = e.target.closest(".chip");
+    if (!c) return;
+    var i = +c.getAttribute("data-price");
+    state.price = state.price === i ? -1 : i;
+    renderChips(); renderList();
   });
   $("saleBanner").addEventListener("click", function () {
     state.saleOnly = !state.saleOnly;
