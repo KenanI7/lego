@@ -3,7 +3,7 @@
 
   var T = {
     en: {
-      title: "Kenan's LEGO Wishlist",
+      title: "My LEGO Wishlist",
       intro: "Anything from this list makes me happy 🙂 Tap a shop to open the set there.",
       checked: "Prices checked automatically every morning · last check {d}",
       search: "Search by name or set number…",
@@ -11,7 +11,6 @@
       onSale: "🔥 On sale",
       sortBy: "Sort:",
       sortTop: "On sale, then most expensive",
-      sortMine: "My order",
       sortCheap: "Cheapest first",
       sortDear: "Most expensive first",
       showing: "{n} of {t} sets",
@@ -29,7 +28,7 @@
       footer: "Prices come from the Svijet Kockica and Dexy Co Kids web shops and are checked once a day, so the price in the shop can be a bit different."
     },
     bs: {
-      title: "Kenanova LEGO lista želja",
+      title: "Moja LEGO lista želja",
       intro: "Šta god izabereš s ove liste, bit ću sretan 🙂 Klikni na prodavnicu da otvoriš set.",
       checked: "Cijene se provjeravaju automatski svako jutro · zadnja provjera {d}",
       search: "Traži po nazivu ili broju seta…",
@@ -37,7 +36,6 @@
       onSale: "🔥 Na akciji",
       sortBy: "Poredaj:",
       sortTop: "Akcije, pa najskuplje",
-      sortMine: "Moj redoslijed",
       sortCheap: "Najjeftinije prvo",
       sortDear: "Najskuplje prvo",
       showing: "{n} od {t}",
@@ -130,7 +128,6 @@
 
   function sorted(list) {
     var by = {
-      mine: function (a, b) { return (b.stars || 0) - (a.stars || 0) || a._i - b._i; },
       top: function (a, b) { return (onSale(b) - onSale(a)) || refPrice(b) - refPrice(a); },
       cheap: function (a, b) { return (refPrice(a) || 1e9) - (refPrice(b) || 1e9); },
       dear: function (a, b) { return refPrice(b) - refPrice(a); }

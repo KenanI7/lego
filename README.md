@@ -12,7 +12,7 @@ Open `wishlist.json`, add a line, commit and push:
 
 - `link`: a Svijet Kockica or Dexy Co Kids product page. Instead of a link you can write `"set": "75375"`.
 - `note` (optional): shown on the card, e.g. `"the big one"`.
-- `stars` (optional, 1–5): shown on the card; sets with more stars come first when sorting by "My order".
+- `stars` (optional, 1–5): shown on the card.
 
 To remove a set (because you got it), delete its line.
 
