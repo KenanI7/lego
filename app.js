@@ -10,8 +10,8 @@
       all: "All",
       onSale: "🔥 On sale",
       sortBy: "Sort:",
-      sortMine: "My favourites first",
-      sortSale: "On sale first",
+      sortTop: "On sale, then most expensive",
+      sortMine: "My order",
       sortCheap: "Cheapest first",
       sortDear: "Most expensive first",
       showing: "{n} of {t} sets",
@@ -36,8 +36,8 @@
       all: "Sve",
       onSale: "🔥 Na akciji",
       sortBy: "Poredaj:",
-      sortMine: "Moji favoriti prvo",
-      sortSale: "Akcije prvo",
+      sortTop: "Akcije, pa najskuplje",
+      sortMine: "Moj redoslijed",
       sortCheap: "Najjeftinije prvo",
       sortDear: "Najskuplje prvo",
       showing: "{n} od {t}",
@@ -63,7 +63,7 @@
     q: "",
     theme: "",
     saleOnly: false,
-    sort: "mine"
+    sort: "top"
   };
   var data = { sets: [] };
 
@@ -131,7 +131,7 @@
   function sorted(list) {
     var by = {
       mine: function (a, b) { return (b.stars || 0) - (a.stars || 0) || a._i - b._i; },
-      sale: function (a, b) { return maxDiscount(b) - maxDiscount(a) || a._i - b._i; },
+      top: function (a, b) { return (onSale(b) - onSale(a)) || refPrice(b) - refPrice(a); },
       cheap: function (a, b) { return (refPrice(a) || 1e9) - (refPrice(b) || 1e9); },
       dear: function (a, b) { return refPrice(b) - refPrice(a); }
     }[state.sort];
@@ -244,7 +244,6 @@
   });
   $("saleBanner").addEventListener("click", function () {
     state.saleOnly = !state.saleOnly;
-    if (state.saleOnly) { state.sort = "sale"; $("sort").value = "sale"; }
     renderBanner(); renderChips(); renderList();
     $("list").scrollIntoView({ behavior: "smooth", block: "start" });
   });
