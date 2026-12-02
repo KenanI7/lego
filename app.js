@@ -4,6 +4,7 @@
   var T = {
     en: {
       title: "My LEGO Wishlist",
+      rule: "📜 All items outside the scope of this list require verbal or written confirmation by yours truly.",
       intro: "Anything from this list makes me happy 🙂 Tap a shop to open the set there.",
       checked: "Prices checked automatically every morning · last check {d}",
       search: "Search by name or set number…",
@@ -29,6 +30,7 @@
     },
     bs: {
       title: "Moja LEGO lista želja",
+      rule: "📜 Sve što nije na ovoj listi zahtijeva usmenu ili pismenu potvrdu od mene lično.",
       intro: "Šta god izabereš s ove liste, bit ću sretan 🙂 Klikni na prodavnicu da otvoriš set.",
       checked: "Cijene se provjeravaju automatski svako jutro · zadnja provjera {d}",
       search: "Traži po nazivu ili broju seta…",

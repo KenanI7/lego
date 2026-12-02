@@ -30,6 +30,10 @@ button, input, select { font: inherit; color: inherit; }
 }
 .top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 h1 { margin: 0; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; }
+.rule {
+  margin: 8px 0 0; padding: 7px 10px; border-radius: 10px;
+  background: rgba(0,0,0,.08); font-size: .85rem; font-weight: 600; font-style: italic;
+}
 .intro { margin: 6px 0 0; font-size: .95rem; }
 .checked { margin: 6px 0 0; font-size: .82rem; color: #4a3f00; }
 .lang { display: flex; background: rgba(0,0,0,.08); border-radius: 999px; padding: 3px; flex: none; }
