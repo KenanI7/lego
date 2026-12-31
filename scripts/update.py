@@ -131,28 +131,44 @@ def sk_by_set(setnum):
 
 
 # ---------------------------------------------------------------- Dexy
-def dexy_by_set(setnum):
-    code = f"LE{setnum}"
-    page = get(f"https://www.dexyco.ba/proizvodi?search={code}")  # Dexy only finds the LE-prefixed code
-    for m in re.finditer(r'<div class="nb-component nb-product-card[^"]*"((?:\s*[\w-]+="[^"]*")*)\s*>', page):
+DEXY_CARD = re.compile(r'<div class="nb-component nb-product-card[^"]*"((?:\s*[\w-]+="[^"]*")*)\s*>')
+DEXY_PRICE = re.compile(r'<div class="nb-component nb-price ([^"]*)".*?nbf-price-value"\s*>\s*([\d.,]+)', re.S)
+
+
+def dexy_parse(page, code):
+    """Find one product by its code in a Dexy listing page."""
+    cards = list(DEXY_CARD.finditer(page))
+    for i, m in enumerate(cards):
         attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', m.group(1)))
         if attrs.get("data-productcode", "").strip().upper() != code:
             continue
-        price = num(attrs["data-productprice"])
+        card = page[m.end(): cards[i + 1].start() if i + 1 < len(cards) else m.end() + 10000]
+        listed = num(attrs["data-productprice"])
         prev = num(attrs.get("data-productprevprice") or attrs["data-productprice"])
-        tail = page[m.end(): m.end() + 4000]
-        link = re.search(r'href="(https://www\.dexyco\.ba/[^"]+/\d+-[^"]+)"', tail)
+        # Dexy has two kinds of sale. A markdown lowers data-productprice and keeps
+        # the old one in data-productprevprice. A promo discount leaves both at the
+        # full price; only the price shown on the card ("nbf-price-sale") is lower.
+        shown = [num(v) for cls, v in DEXY_PRICE.findall(card)
+                 if "nbf-price-sale" in cls.split() and "hidden" not in cls.split()]
+        price = min([listed] + shown[:1])
+        regular = max(prev, listed)
+        link = re.search(r'href="(https://www\.dexyco\.ba/[^"]+/\d+-[^"]+)"', card)
         return {
             "name": html.unescape(attrs.get("data-productname", "")).strip(),
             "offer": {
                 "shop": DEXY,
                 "url": link.group(1) if link else f"https://www.dexyco.ba/proizvodi?search={code}",
                 "price": price,
-                "regular": max(prev, price),
-                "on_sale": price < prev,
+                "regular": regular,
+                "on_sale": price < regular,
             },
         }
     return None
+
+
+def dexy_by_set(setnum):
+    code = f"LE{setnum}"  # Dexy only finds the LE-prefixed code
+    return dexy_parse(get(f"https://www.dexyco.ba/proizvodi?search={code}"), code)
 
 
 def dexy_page_info(url):
